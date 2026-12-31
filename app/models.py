@@ -94,3 +94,15 @@ class PlanChange(Base):
     old_plan_id: Mapped[int | None] = mapped_column(ForeignKey("plans.id"))
     new_plan_id: Mapped[int] = mapped_column(ForeignKey("plans.id"))
     changed_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class PasswordReset(Base):
+    __tablename__ = "password_resets"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    # Only the hash of the code is saved.
+    code_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    expires_at: Mapped[datetime]
+    # A code works only once.
+    used: Mapped[bool] = mapped_column(default=False)

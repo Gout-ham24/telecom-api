@@ -10,4 +10,4 @@ def test_health():
 
 
 def test_all_tables_exist():
-    assert len(Base.metadata.tables) == 8
+    assert len(Base.metadata.tables) == 9
