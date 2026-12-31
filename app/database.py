@@ -7,7 +7,11 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 # SQLite is only a fallback for quick local runs and tests.
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./local.db")
 
-engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+options = {"pool_pre_ping": True}
+if not DATABASE_URL.startswith("sqlite"):
+    # Up to 50 connections, more than the 40 worker threads, so none has to wait.
+    options.update(pool_size=20, max_overflow=30, pool_timeout=5)
+engine = create_engine(DATABASE_URL, **options)
 SessionLocal = sessionmaker(bind=engine)
 
 

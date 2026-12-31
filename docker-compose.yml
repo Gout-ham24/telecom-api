@@ -11,6 +11,8 @@ services:
       test: ["CMD-SHELL", "pg_isready -U telecom"]
       interval: 5s
       retries: 10
+  redis:
+    image: redis:7
   api:
     build: .
     environment:
@@ -18,10 +20,14 @@ services:
       SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
       APP_ENV: dev
       RATE_LIMIT: ${RATE_LIMIT:-120}
+      REDIS_URL: redis://redis:6379/0
+      CACHE: ${CACHE:-on}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_started
 volumes:
   dbdata:
