@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app import models  # noqa: F401  (loads the tables)
-from app.controllers import auth
+from app.controllers import auth, catalog
 from app.database import Base, engine
 
 
@@ -16,6 +16,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Telecom Recharge API", lifespan=lifespan)
 app.include_router(auth.router)
+app.include_router(catalog.router)
 
 
 @app.get("/health")
