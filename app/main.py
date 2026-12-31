@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from app import models  # noqa: F401  (loads the tables)
 from app.controllers import auth, catalog, telecom
 from app.database import Base, engine
+from app.protect import add_protection
 
 
 @asynccontextmanager
@@ -15,6 +16,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Telecom Recharge API", lifespan=lifespan)
+add_protection(app)
 app.include_router(auth.router)
 app.include_router(catalog.router)
 app.include_router(telecom.router)
