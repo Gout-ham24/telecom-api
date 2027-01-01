@@ -62,7 +62,7 @@ pip install -r requirements.txt
 python -m pytest --cov=app
 ```
 
-20 tests, 82% coverage (31 Dec 2026).
+20 tests, 79% coverage (1 Jan 2027).
 
 ## Load test
 
